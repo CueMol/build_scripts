@@ -27,10 +27,15 @@ jobs:
       run: |
         set -eu
         mkdir -p dist
+        # The copy already published in the mirror release is the last source:
+        # an upstream host that has gone away (as osxexperts.net did) must not
+        # stop the other entries from being refreshed or added. The sha256
+        # check below still applies to it.
+        published="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/download/${MIRROR_TAG}"
         while read -r name sha urls; do
           case "$name" in ''|\#*) continue ;; esac
           ok=0
-          for url in $urls; do
+          for url in $urls "$published/$name"; do
             echo "==> $name from $url"
             if curl -fsSL --retry 3 --connect-timeout 20 \
                  -o "dist/$name" "$url"; then ok=1; break; fi
