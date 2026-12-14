@@ -1,6 +1,8 @@
 # Files mirrored into the "thirdparty-mirror" release of this repository.
 # Format: <filename> <sha256> <url> [fallback-url ...]
 # URLs are tried in order; the first successful download wins and must match sha256.
+# The copy already in the mirror release is tried last, so an entry whose
+# upstream has gone away keeps its published file.
 # Blank lines and lines starting with '#' are ignored.
 #
 # Add an entry here when an upstream host is too unreliable to fetch from CI
